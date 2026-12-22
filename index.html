@@ -3,72 +3,264 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Veloce Shop BD | Tech & Gadgets</title>
+  <title>VELOCE SHOP BD | Tech & Gadgets</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- Background Glow Orbs -->
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
+  <!-- Sticky Top Navbar -->
+  <nav class="navbar">
+    <div class="nav-brand">VELOCE SHOP BD</div>
+    <div class="nav-icons">
+      <button class="icon-btn" onclick="toggleSearch()" aria-label="Search">🔍</button>
+      <button class="icon-btn cart-btn" onclick="toggleCart()" aria-label="Cart">
+        🛒 <span id="cart-count">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hidden Search Bar -->
+  <div id="search-bar" class="search-bar hidden">
+    <input type="text" id="search-input" placeholder="Search gadgets..." onkeyup="filterProducts()">
+  </div>
 
   <div class="container">
-    <!-- Translucent Header -->
-    <header class="glass-panel">
-      <h1>Veloce Shop BD</h1>
-      <p>Curated Tech & Gadgets • Cash on Delivery Across Bangladesh</p>
-    </header>
+    <!-- Hero Headline -->
+    <section class="hero">
+      <h1>RARE FINDS BY OZ.<br><span>STARTS HERE.</span></h1>
+      <p class="sub-label">FIND YOUR GEAR</p>
+      <h2>SHOP BY CATEGORY</h2>
 
-    <!-- Products Grid (Only the products you add here will show) -->
-    <main class="products">
-
-      <!-- START OF PRODUCT 1 (Copy this entire block to add another product) -->
-      <div class="card glass-panel">
-        <div class="img-box">
-          <img src="images/product1.jpg" alt="Product 1">
-        </div>
-        <h2>Your First Gadget Name</h2>
-        <p class="desc">Key feature 1 • Key feature 2 • Warranty info</p>
-        <div class="price-row">
-          <span class="price">৳2700</span>
-          <span class="badge">In Stock</span>
-        </div>
-        <button onclick="orderNow('Your First Gadget Name', '1250')">Order on WhatsApp</button>
+      <!-- Scrollable Category Pills -->
+      <div class="category-pills">
+        <button class="pill active" onclick="setCategory('all', this)">All Gadgets</button>
+        <button class="pill" onclick="setCategory('audio', this)">RC MINI ALLOY TRUCK</button>
+        <button class="pill" onclick="setCategory('watch', this)">RC TRENDING DRIFT CARS</button>
+        
       </div>
-      <!-- END OF PRODUCT 1 -->
+    </section>
 
-      <!-- START OF PRODUCT 2 -->
-      <div class="card glass-panel">
-        <div class="img-box">
-          <img src="images/product2.jpg" alt="Product 2">
-        </div>
-        <h2>Your Second Gadget Name</h2>
-        <p class="desc">Key feature 1 • Key feature 2 • Fast Delivery</p>
-        <div class="price-row">
-          <span class="price">৳2700</span>
-          <span class="badge">In Stock</span>
-        </div>
-        <button onclick="orderNow('Your Second Gadget Name', '890')">Order on WhatsApp</button>
+    <!-- Featured Banner Card -->
+    <section class="featured-box">
+      <div class="featured-header">
+        <span class="sub-label">WHAT WE SELL</span>
+        <button class="pill-small" onclick="setCategory('all', document.querySelector('.pill'))">All collections</button>
       </div>
-      <!-- END OF PRODUCT 2 -->
+      <div class="featured-banner">
+        <img src="images/banner.jpg" alt="Featured Gadgets" onerror="this.style.display='none'">
+        <div class="banner-overlay">
+          <h3>VELOCE SHOP BD</h3>
+          <p>Cash on Delivery • Fast Nationwide Shipping</p>
+        </div>
+      </div>
+    </section>
 
-    </main>
+    <!-- Collection Header -->
+    <section class="collection-section">
+      <span class="sub-label">THE COLLECTION</span>
+      <h2>INSIDE THE STORE <span id="item-total" class="count-text">(2)</span></h2>
+
+      <!-- 2-Column Product Grid -->
+      <div class="product-grid" id="product-grid">
+
+        <!-- PRODUCT 1 (Copy this entire card block to add more gadgets) -->
+        <div class="product-card" data-category="CARS" data-name="Remote Control Cars">
+          <div class="img-wrapper">
+            <span class="discount-badge">-15%</span>
+            <img src="images/product1.jpg" alt="Remote Control Cars">
+          </div>
+          <div class="card-info">
+            <span class="cat-tag">Tesla</span>
+            <h3>Tesla Cybertruck</h3>
+            <div class="price-box">
+              <span class="new-price">BDT 2700</span>
+              <span class="old-price">BDT 2700</span>
+            </div>
+            <div class="action-row">
+              <button class="add-btn" onclick="addToCart('Remote Control Cars', 2700)">Add to cart</button>
+              <button class="wish-btn" onclick="this.classList.toggle('liked')">♡</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- PRODUCT 2 -->
+        <div class="product-card" data-category="audio" data-name="pro anc earbuds">
+          <div class="img-wrapper">
+            <span class="discount-badge">-10%</span>
+            <img src="images/product2.jpg" alt="TESLA DEMO">
+          </div>
+          <div class="card-info">
+            <span class="cat-tag">TESLA DEMO</span>
+            <h3>Tesla demo</h3>
+            <div class="price-box">
+              <span class="new-price">BDT 2,190</span>
+              <span class="old-price">BDT 2,320</span>
+            </div>
+            <div class="action-row">
+              <button class="add-btn" onclick="addToCart('TESLA DEMO', 2350)">Add to cart</button>
+              <button class="wish-btn" onclick="this.classList.toggle('liked')">♡</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Brand Story Card -->
+    <section class="story-card">
+      <span class="sub-label">MORE THAN A GADGET</span>
+      <h2>EVERY PIECE HAS A PLACE.</h2>
+      <p>From daily desk essentials to next-gen wireless gear, Veloce Shop BD brings tested tech straight to your doorstep across Bangladesh.</p>
+    </section>
 
     <!-- Footer -->
-    <footer class="glass-panel">
-      <p>© 2026 Veloce Shop BD • All Rights Reserved</p>
+    <footer>
+      <div class="footer-grid">
+        <div>
+          <h4>STORE INFORMATION</h4>
+          <p>Dhaka, Bangladesh</p>
+          <p>Delivery: ৳60 Inside Dhaka / ৳120 Outside</p>
+          <p>Cash on Delivery Available</p>
+        </div>
+        <div>
+          <h4>CONTACT US</h4>
+          <p>WhatsApp: +880 1533670013</p>
+          <p>Facebook / Instagram: @veloceshopbd</p>
+        </div>
+      </div>
+      <p class="copyright">© 2026 Veloce Shop BD • All Rights Reserved</p>
     </footer>
   </div>
 
+  <!-- Slide-Out Shopping Cart Drawer -->
+  <div id="cart-drawer" class="cart-drawer">
+    <div class="cart-header">
+      <h3>Your Cart</h3>
+      <button class="close-btn" onclick="toggleCart()">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="empty-msg">Your cart is empty.</p>
+    </div>
+    <div class="cart-footer">
+      <div class="delivery-select">
+        <label>Delivery Area:</label>
+        <select id="delivery-fee" onchange="renderCart()">
+          <option value="60">Inside Dhaka (BDT 60)</option>
+          <option value="120">Outside Dhaka (BDT 120)</option>
+        </select>
+      </div>
+      <div class="total-row">
+        <span>Total:</span>
+        <strong id="cart-total">BDT 0</strong>
+      </div>
+      <button class="checkout-btn" onclick="checkoutWhatsApp()">Order All on WhatsApp</button>
+    </div>
+  </div>
+
   <script>
-    function orderNow(RC TESLA CYBERTRUCK, 2700) {
-      // Replace 8801700000000 with your real WhatsApp number (keep 880 at the start)
-      const phone = "8801533670013";
-      const message = `Assalamu Alaikum Veloce Shop BD! I want to place an order:\n\n*Product:* ${productName}\n*Price:* ৳${price}\n\n*Name:* \n*Full Address:* \n*Phone Number:* `;
-      const whatsappUrl = `https://wa.me{phone}?text=${encodeURIComponent(message)}`;
-      window.open(whatsappUrl, '_blank');
+    let cart = [];
+    let currentCategory = 'all';
+
+    function toggleSearch() {
+      document.getElementById('search-bar').classList.toggle('hidden');
+      document.getElementById('search-input').focus();
+    }
+
+    function toggleCart() {
+      document.getElementById('cart-drawer').classList.toggle('open');
+    }
+
+    function setCategory(cat, btn) {
+      currentCategory = cat;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      filterProducts();
+    }
+
+    function filterProducts() {
+      const query = document.getElementById('search-input').value.toLowerCase();
+      const cards = document.querySelectorAll('.product-card');
+      let visibleCount = 0;
+
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const name = card.getAttribute('data-name');
+        const matchesCat = (currentCategory === 'all' || cat === currentCategory);
+        const matchesSearch = name.includes(query);
+
+        if (matchesCat && matchesSearch) {
+          card.style.display = 'flex';
+          visibleCount++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      document.getElementById('item-total').innerText = `(${visibleCount})`;
+    }
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      renderCart();
+      toggleCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const countEl = document.getElementById('cart-count');
+      const totalEl = document.getElementById('cart-total');
+      const delivery = parseInt(document.getElementById('delivery-fee').value);
+
+      let totalQty = 0;
+      let subtotal = 0;
+
+      if (cart.length === 0) {
+        container.innerHTML = '<p class="empty-msg">Your cart is empty.</p>';
+        countEl.innerText = '0';
+        totalEl.innerText = 'BDT 0';
+        return;
+      }
+
+      container.innerHTML = cart.map((item, idx) => {
+        totalQty += item.qty;
+        subtotal += item.price * item.qty;
+        return `
+          <div class="cart-item">
+            <div>
+              <strong>${item.name}</strong>
+              <p>BDT ${item.price} × ${item.qty}</p>
+            </div>
+            <button class="remove-btn" onclick="removeFromCart(${idx})">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      countEl.innerText = totalQty;
+      totalEl.innerText = `BDT ${subtotal + delivery}`;
+    }
+
+    function checkoutWhatsApp() {
+      if (cart.length === 0) return alert("Please add a product to your cart first!");
+      // Replace 8801700000000 with your real WhatsApp number
+      const phone = "8801700000000";
+      const deliverySelect = document.getElementById('delivery-fee');
+      const deliveryText = deliverySelect.options[deliverySelect.selectedIndex].text;
+      const total = document.getElementById('cart-total').innerText;
+
+      let itemsList = cart.map(i => `• ${i.name} (x${i.qty}) - BDT ${i.price * i.qty}`).join('\n');
+      const message = `Assalamu Alaikum Veloce Shop BD! New Order:\n\n${itemsList}\n\n*Delivery:* ${deliveryText}\n*Grand Total:* ${total}\n\n*Name:* \n*Full Address:* \n*Phone Number:* `;
+      
+      window.open(`https://wa.me{phone}?text=${encodeURIComponent(message)}`, '_blank');
     }
   </script>
-
 </body>
 </html>
